@@ -199,6 +199,7 @@ RUN find /opt/hermes -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || 
 # resolution or downloads.
 RUN uv pip install --no-cache-dir --no-deps -e "."
 RUN for d in agent gateway hermes_cli tools cron plugins cli hermes_constants hermes_logging hermes_state hermes_time batch_runner run_agent model_tools toolsets toolset_distributions trajectory_compressor utils mcp_serve mini_swe_runner tui_gateway acp_adapter acp_registry hermes_bootstrap; do [ -d "/opt/hermes/$d" ] && cp -r "/opt/hermes/$d/"* "/opt/hermes/.venv/lib/python3.13/site-packages/$d/" 2>/dev/null; done || true
+RUN cp /opt/hermes/.install_method /opt/hermes/.venv/lib/python3.13/site-packages/ 2>/dev/null || true
 
 # Keep /opt/hermes immutable for the runtime hermes user. Hosted/container
 # instances must not be able to self-edit the installed source or venv; user
